@@ -1,3 +1,4 @@
+package GrafoDirigido;
 
 public class Edge {
     private final String to;

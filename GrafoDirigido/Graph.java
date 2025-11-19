@@ -1,3 +1,4 @@
+package GrafoDirigido;
 import java.util.*;
 
 /*
@@ -13,9 +14,11 @@ public class Graph {
     public Graph(List<String> nodes, double[][] w) {
         this.nodes = List.copyOf(nodes);
         this.index = new HashMap<>();
-        for (int i = 0; i < nodes.size(); i++) index.put(nodes.get(i), i);
+        for (int i = 0; i < nodes.size(); i++) {
+            index.put(nodes.get(i), i);
+        }
         this.w = w;
-        //this.h = h;
+        //this.h=h;
     }
 
     public List<String> getNodes() { return nodes; }
