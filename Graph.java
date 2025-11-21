@@ -18,6 +18,8 @@ public class Graph {
         //this.h = h;
     }
 
+    public double[][] getGraph(){return w;};
+
     public List<String> getNodes() { return nodes; }
     public boolean containsNode(String u) { return index.containsKey(u); }
     //public double heuristic(String u) { return h.getOrDefault(u, 0.0); }
