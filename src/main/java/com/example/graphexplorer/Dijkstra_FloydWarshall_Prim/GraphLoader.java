@@ -1,3 +1,5 @@
+package com.example.graphexplorer.Dijkstra_FloydWarshall_Prim;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -6,7 +8,6 @@ import java.nio.file.Path;
 import java.util.*;
 
 public class GraphLoader {
-
     public static Graph parse(String filename) throws IOException {
         List<String[]> rawEdges = new ArrayList<>();
         Set<String> nodeSet = new LinkedHashSet<>(); 
@@ -55,7 +56,7 @@ public class GraphLoader {
 
         double[][] w = new double[n][n]; // por defecto 0 = sin arista
 
-        for (String[] e : rawEdges) {
+        for(String[] e : rawEdges){
             String origen  = e[0];
             String destino = e[1];
             double costo   = Double.parseDouble(e[2]);

@@ -1,3 +1,4 @@
+package com.example.graphexplorer.Dijkstra_FloydWarshall_Prim;
 
 public class Edge {
     private final String to;

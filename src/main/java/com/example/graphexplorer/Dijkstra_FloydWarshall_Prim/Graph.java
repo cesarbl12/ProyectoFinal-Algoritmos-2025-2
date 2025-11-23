@@ -1,4 +1,9 @@
-import java.util.*;
+package com.example.graphexplorer.Dijkstra_FloydWarshall_Prim;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 /*
 Este clase esta preparada para utilizar heuristicas pero
@@ -17,6 +22,8 @@ public class Graph {
         this.w = w;
         //this.h = h;
     }
+
+    public double[][] getGraph(){return w;};
 
     public List<String> getNodes() { return nodes; }
     public boolean containsNode(String u) { return index.containsKey(u); }
