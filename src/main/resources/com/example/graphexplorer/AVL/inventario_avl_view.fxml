@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.graphexplorer.AVL.InventarioController">
+
+    <bottom>
+        <Label fx:id="statusLabel" BorderPane.alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="5" right="5" bottom="5" left="5"/>
+            </padding>
+        </Label>
+    </bottom>
+
+    <center>
+        <TabPane>
+
+            <Tab text="Tabla inventario" closable="false">
+                <BorderPane>
+                    <top>
+                        <HBox spacing="10">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+
+                            <Label text="Buscar ID:"/>
+                            <TextField fx:id="searchField"
+                                       promptText="ID producto"
+                                       onAction="#onSearchById"/>
+                            <Button text="Buscar" onAction="#onSearchById"/>
+
+                            <Button text="Ordenar por ID" onAction="#onSortById"/>
+                            <Button text="Restablecer" onAction="#onResetTable"/>
+                        </HBox>
+                    </top>
+
+                    <center>
+                        <TableView fx:id="table">
+                            <columns>
+                                <TableColumn fx:id="colId"        text="ID_Producto"/>
+                                <TableColumn fx:id="colNombre"    text="Nombre"/>
+                                <TableColumn fx:id="colStock"     text="Stock"/>
+                                <TableColumn fx:id="colUbicacion" text="Ubicación"/>
+                            </columns>
+                        </TableView>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <Tab text="Árbol AVL" closable="false">
+                <BorderPane>
+                    <center>
+                        <StackPane fx:id="avlContainer"/>
+                    </center>
+                </BorderPane>
+            </Tab>
+
+            <Tab text="Recorridos" closable="false">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+
+                    <Label text="Tipo de recorrido:"/>
+                    <ComboBox fx:id="traversalCombo" onAction="#onTraversalChanged"/>
+
+                    <Label text="Salida:"/>
+                    <TextArea fx:id="traversalArea"
+                              prefRowCount="12"
+                              editable="false"/>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+</BorderPane>
